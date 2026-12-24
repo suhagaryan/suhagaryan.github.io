@@ -2,60 +2,51 @@
 layout: default
 full: true
 ---
-<section class="hero"><div class="wrap">
-  <div class="intro">
-    <h1>I’m Aryan Suhag.<br>I build AI agents and test how they break.</h1>
-    <div><p>AI and automation for the red team at AxVeil. Below is an agent with a weakness. Try to fix it.</p>
-    <p class="acts"><a class="btn" href="{{ site.linkedin }}">Connect on LinkedIn</a><a class="btn ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a></p></div>
-  </div>
-  {% include demo.html %}
-</div></section>
+<section class="hero" id="hero">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <h1 class="wrap" aria-label="Aryan Suhag"><span>Aryan</span><span>Suhag</span></h1>
+  <div class="wrap under"><p>I build AI agents.<br>Then I try to break them.</p><p class="hint" id="hint" hidden>Go on, break my name.</p></div>
+</section>
+<script src="{{ '/assets/dust.js' | relative_url }}"></script>
 
-<section id="about" class="wrap two">
-  <h2>About me</h2>
-  <div class="big"><p>I’m a computer science graduate who specialised in data science. I build agents, retrieval (RAG) pipelines and the automation around them.</p>
-  <p>At AxVeil I support the red team with tooling, data analysis and testing of AI applications.</p></div>
+<section class="wrap" id="about">
+  <p class="say" id="say">Computer science graduate, specialised in data science. I build agents, RAG pipelines and the automation around them. At AxVeil, I support the red team with tooling, data analysis and testing of AI applications.</p>
 </section>
 
-<section id="work" class="tint"><div class="wrap">
-  <h2>Things I’ve built</h2>
-  <article class="proj">
-    <div><h3>Gurukul AI</h3><p>A generative AI platform that answers from a library of books, plus an agentic pipeline that handles news.</p><p class="meta">RAG, AI agents</p></div>
-    <svg viewBox="0 0 460 220" role="img" aria-label="A shelf of more than 43 books feeding one answer">
-      <path d="M0 184h460v10H0z" class="s-ink"/>
-      <g class="s-red"><path d="M20 54h30v130H20zM92 34h24v150H92zM170 62h34v122h-34z"/></g>
-      <g class="s-ink"><path d="M54 74h34v110H54zM142 50h24v134h-24z"/></g>
-      <g class="s-pink"><path d="M120 84h18v100h-18zM208 44h22v140h-22z"/><path d="M236 184l34-128 24 7-32 121z"/></g>
-      <path d="M26 70h18v5H26zM98 52h12v5H98zM176 80h22v5h-22zM176 90h22v5h-22z" fill="#fff"/>
-      <path d="M312 40h134v84h-84l-28 26v-26h-22z" class="s-red"/>
-      <text x="379" y="96" text-anchor="middle" fill="#fff" font-size="42" font-weight="800">43+</text>
-      <text x="379" y="168" text-anchor="middle" class="s-ink" font-size="17">books it can read</text>
-    </svg>
-  </article>
-  <article class="proj">
-    <div><h3>AI Reddit Monitor</h3><p>Analyses what people post on Reddit, using an automated workflow.</p><p class="meta">LangChain, n8n</p></div>
-    <svg viewBox="0 0 460 220" role="img" aria-label="A stream of posts passing through a lens that picks some out">
-      <g class="s-pink"><rect x="10" y="22" width="190" height="34" rx="8"/><rect x="40" y="68" width="190" height="34" rx="8"/><rect x="0" y="114" width="190" height="34" rx="8"/><rect x="30" y="160" width="190" height="34" rx="8"/></g>
-      <path d="M314 150l64 58" class="l-ink" stroke-width="20" stroke-linecap="round"/>
-      <circle cx="250" cy="96" r="82" class="s-bg"/>
-      <clipPath id="lens"><circle cx="250" cy="96" r="76"/></clipPath>
-      <g clip-path="url(#lens)"><rect x="150" y="58" width="220" height="54" rx="10" class="s-red"/><path d="M196 76h96v7h-96zM196 90h66v7h-66z" fill="#fff"/><rect x="150" y="124" width="220" height="54" rx="10" class="s-pink"/><rect x="150" y="-8" width="220" height="54" rx="10" class="s-pink"/></g>
-      <circle cx="250" cy="96" r="78" fill="none" class="l-ink" stroke-width="10"/>
-    </svg>
-  </article>
-</div></section>
+{% include demo.html %}
 
-<section class="wrap" id="writing">
-  <div class="head"><h2>From the blog</h2><a href="{{ '/blog/' | relative_url }}">All posts</a></div>
-  {% if site.posts.size == 0 %}<p>Nothing published yet.</p>{% else %}{% include posts.html limit=3 %}{% endif %}
+<section class="wrap" id="work">
+  <h2>Work</h2>
+  <ul class="rows big">
+    <li><h3>Gurukul AI</h3><p>A generative AI platform that answers from 43+ books, with an agentic pipeline for news.</p></li>
+    <li><h3>AI Reddit Monitor</h3><p>Automated analysis of what people post on Reddit, built with LangChain and n8n.</p></li>
+  </ul>
 </section>
 
-<section id="experience" class="tint"><div class="wrap">
+<section class="wrap" id="experience">
   <h2>Experience</h2>
-  <ol class="jobs">{% for j in site.data.experience %}<li><span class="when">{{ j.when }}</span><div><h3>{{ j.company }}</h3>{% if j.role %}<p class="role">{{ j.role }}</p>{% endif %}<p>{{ j.text }}</p></div></li>{% endfor %}</ol>
-</div></section>
-
-<section id="stack" class="wrap">
-  <h2>What I work with</h2>
-  <dl class="stack">{% for g in site.data.stack %}<div><dt>{{ g.name }}</dt><dd>{{ g.items | join: ", " }}</dd></div>{% endfor %}</dl>
+  <ul class="rows">{% for j in site.data.experience %}<li><h3>{{ j.company }}</h3><p>{% if j.role %}{{ j.role }}. {% endif %}{{ j.text }}</p><span class="meta">{{ j.when }}</span></li>{% endfor %}</ul>
 </section>
+
+<section class="wrap" id="stack">
+  <h2>Tools</h2>
+  <ul class="rows">{% for g in site.data.stack %}<li><h3>{{ g.name }}</h3><p>{{ g.items | join: ", " }}</p></li>{% endfor %}</ul>
+</section>
+
+{% if site.posts.size > 0 %}<section class="wrap" id="writing">
+  <h2>Writing</h2>
+  {% include posts.html limit=3 %}
+</section>{% endif %}
+<script>
+{
+const p=document.getElementById('say');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const words=p.textContent.trim().split(/\s+/).map(w=>{const s=document.createElement('span');s.textContent=w;return s});
+  p.replaceChildren(...words.flatMap(s=>[s,' ']));
+  let queued=false;
+  const paint=()=>{queued=false;const r=p.getBoundingClientRect(),h=innerHeight,t=(h*.88-r.top)/(r.height+h*.3)*words.length;words.forEach((s,i)=>s.style.opacity=Math.min(1,Math.max(.22,t-i)))};
+  const ask=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
+}
+}
+</script>
