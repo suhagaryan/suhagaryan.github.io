@@ -3,36 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 {% seo %}
 {% feed_meta %}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffdf5c'/%3E%3Cpath d='M6 26l3-9L22 4l6 6-13 13z' fill='%23e2453c'/%3E%3Cpath d='M6 26l3-9 6 6z' fill='%2323222a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d42a26'/%3E%3Cpath d='M7 25L16 6l9 19h-5l-4-9-4 9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
-<header>
-  <nav class="wrap" aria-label="Main"><a class="home" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></nav>
-  {% if page.hero %}<div class="hero wrap">
-    <h1>{{ site.title | escape }}</h1>
-    {% if site.description != "" %}<p>{{ site.description | escape }}</p>{% endif %}
-    <svg viewBox="0 0 680 330" aria-hidden="true">
-      <path d="M22 292c34-42 58-44 54-14s34 18 54-6 40-22 34 2 28 14 46-2" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/>
-      <g transform="translate(212 288) rotate(-24)">
-        <path d="M20 34L520 62V84L60 66z" fill="#000" opacity=".16"/>
-        <path d="M0 0L88-38V38z" fill="#f0c998"/><path d="M0 0L88 12V38z" fill="#d6a56d"/>
-        <path d="M0 0L30-13Q36 0 30 13z" fill="#23222a"/>
-        <path d="M88-38q-14 12 0 25q-14 13 0 26q-14 12 0 25H400V-38z" fill="#e2453c"/>
-        <path d="M88-38q-14 12 0 25H400V-38z" fill="#f4766b"/>
-        <path d="M88 13q-14 12 0 25H400V13z" fill="#b52d2a"/>
-        <path d="M400-38h46v76h-46z" fill="#c9ccd6"/><path d="M400 13h46v25h-46z" fill="#969bab"/><path d="M412-38v76M434-38v76" stroke="#7d8294" stroke-width="4"/>
-        <path d="M446-38h36q26 0 26 38t-26 38h-36z" fill="#f5a3b5"/><path d="M446 13h60q-5 25-24 25h-36z" fill="#d97e94"/>
-      </g>
-    </svg>
-  </div>{% endif %}
-</header>
-<main class="wrap">{{ content }}</main>
-<footer><div class="wrap">{{ site.title | escape }}</div></footer>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"{{ '/' | relative_url }}*"},"eagerness":"moderate"}]}</script>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+  <a class="home" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <div class="links">{% assign home = '/' | relative_url %}
+    <a href="{{ home }}#about">About</a><a href="{{ home }}#work">Work</a><a href="{{ '/blog/' | relative_url }}">Blog</a><a href="{{ home }}#experience">Experience</a><a href="{{ home }}#contact">Contact</a>
+  </div>
+  <button id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</nav></header>
+<main id="main"{% unless page.full %} class="wrap page"{% endunless %}>{{ content }}</main>
+<footer id="contact"><div class="wrap">
+  <h2>Building an agent, or trying to break one? Let’s talk.</h2>
+  <p class="acts"><a class="btn" href="{{ site.linkedin }}">Message me on LinkedIn</a><a class="btn ghost" href="{{ site.github }}">GitHub</a><a class="btn ghost" href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  <p class="small">{{ site.title | escape }}, {{ site.time | date: "%Y" }}</p>
+</div></footer>
+<script>
+document.getElementById('theme').onclick=()=>{
+  const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch{}
+};
+</script>
 </body>
 </html>

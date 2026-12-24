@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign words = content | number_of_words %}{% assign mins = words | divided_by: 220 | plus: 1 %}
 <article>
-  <a class="meta" href="{{ '/' | relative_url }}">All posts</a>
+  <a class="meta" href="{{ '/blog/' | relative_url }}">All posts</a>
   <h1>{{ page.title | escape }}</h1>
   <div class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time> · {{ mins }} min read{% if page.tags.size > 0 %} · {{ page.tags | join: ", " | escape }}{% endif %}</div>
   <div class="prose">{{ content }}</div>

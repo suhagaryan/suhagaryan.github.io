@@ -1,6 +1,9 @@
-# Change these two lines to name your blog.
-title: My blog
-description: ""
+# Your name, and the line that search engines and link previews show.
+title: Aryan Suhag
+description: "I build AI agents and automation, and test how they break. Projects, writing and a prompt injection demo you can try."
+author: Aryan Suhag
+linkedin: https://www.linkedin.com/in/aryan-suhag-6ab528310
+github: https://github.com/aryansuhagofficial-dot
 
 # Custom domain or not, GitHub Pages fills in the site address itself.
 permalink: /:title/
@@ -13,4 +16,6 @@ plugins:
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
+  - scope: { path: "" }
+    values: { image: /assets/share.png }
 exclude: [README.md, new-post, Gemfile, Gemfile.lock, vendor]

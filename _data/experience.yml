@@ -1,0 +1,12 @@
+# Newest first. Add a "role" line to the first entry to show your job title.
+- company: AxVeil LLP
+  when: Now
+  text: Automation and AI tooling for the red team.
+- company: AtMa Autotech
+  role: Programming trainee
+  when: Jun to Dec 2025
+  text: LabVIEW instruments, sensor data acquisition and automation debugging.
+- company: ATC Telecom Infrastructure
+  role: Data science intern
+  when: Jun to Jul 2024
+  text: Data cleaning in Python, KPI dashboards and statistical analysis.

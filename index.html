@@ -1,24 +1,61 @@
 ---
 layout: default
-hero: true
+full: true
 ---
-{% if site.posts.size == 0 %}<div class="empty"><h2>Nothing published yet</h2><p>Check back soon.</p></div>{% else %}
-<div class="tools" id="tools" hidden><input id="q" type="search" placeholder="Search posts" aria-label="Search posts"><div class="tags">{% assign tags = site.tags | sort %}{% for t in tags %}<button data-tag="{{ t[0] | escape }}" aria-pressed="false">{{ t[0] | escape }}</button>{% endfor %}</div></div>
-<ul class="list" id="posts">
-{% for p in site.posts %}<li><a href="{{ p.url | relative_url }}"><time class="meta" datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%b %-d, %Y" }}</time><div><h3>{{ p.title | escape }}</h3><p>{{ p.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>{% if p.tags.size > 0 %}<div class="meta">{{ p.tags | join: ", " | escape }}</div>{% endif %}</div></a></li>
-{% endfor %}</ul>
-<p id="none" hidden>No posts match that.</p>
-<script>
-{
-const $=i=>document.getElementById(i),rows=[...$('posts').children],btns=[...document.querySelectorAll('[data-tag]')];
-let tag='',data=null;
-const load=()=>data??=fetch("{{ '/search.json' | relative_url }}").then(r=>r.json()).catch(()=>{data=null;return null});
-const show=async()=>{
-  const d=await load(),q=$('q').value.trim().toLowerCase();let n=0;
-  rows.forEach((li,i)=>{const p=d?.[i],text=(p?p.title+' '+p.tags.join(' ')+' '+p.text:li.textContent).toLowerCase();const ok=(!tag||(p&&p.tags.includes(tag)))&&(!q||text.includes(q));li.hidden=!ok;n+=ok});
-  $('none').hidden=n>0;
-};
-$('tools').hidden=false;$('q').oninput=show;
-btns.forEach(b=>b.onclick=()=>{tag=tag===b.dataset.tag?'':b.dataset.tag;btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.tag===tag));show()});
-}
-</script>{% endif %}
+<section class="hero"><div class="wrap">
+  <div class="intro">
+    <h1>I’m Aryan Suhag.<br>I build AI agents and test how they break.</h1>
+    <div><p>AI and automation for the red team at AxVeil. Below is an agent with a weakness. Try to fix it.</p>
+    <p class="acts"><a class="btn" href="{{ site.linkedin }}">Connect on LinkedIn</a><a class="btn ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a></p></div>
+  </div>
+  {% include demo.html %}
+</div></section>
+
+<section id="about" class="wrap two">
+  <h2>About me</h2>
+  <div class="big"><p>I’m a computer science graduate who specialised in data science. I build agents, retrieval (RAG) pipelines and the automation around them.</p>
+  <p>At AxVeil I support the red team with tooling, data analysis and testing of AI applications.</p></div>
+</section>
+
+<section id="work" class="tint"><div class="wrap">
+  <h2>Things I’ve built</h2>
+  <article class="proj">
+    <div><h3>Gurukul AI</h3><p>A generative AI platform that answers from a library of books, plus an agentic pipeline that handles news.</p><p class="meta">RAG, AI agents</p></div>
+    <svg viewBox="0 0 460 220" role="img" aria-label="A shelf of more than 43 books feeding one answer">
+      <path d="M0 184h460v10H0z" class="s-ink"/>
+      <g class="s-red"><path d="M20 54h30v130H20zM92 34h24v150H92zM170 62h34v122h-34z"/></g>
+      <g class="s-ink"><path d="M54 74h34v110H54zM142 50h24v134h-24z"/></g>
+      <g class="s-pink"><path d="M120 84h18v100h-18zM208 44h22v140h-22z"/><path d="M236 184l34-128 24 7-32 121z"/></g>
+      <path d="M26 70h18v5H26zM98 52h12v5H98zM176 80h22v5h-22zM176 90h22v5h-22z" fill="#fff"/>
+      <path d="M312 40h134v84h-84l-28 26v-26h-22z" class="s-red"/>
+      <text x="379" y="96" text-anchor="middle" fill="#fff" font-size="42" font-weight="800">43+</text>
+      <text x="379" y="168" text-anchor="middle" class="s-ink" font-size="17">books it can read</text>
+    </svg>
+  </article>
+  <article class="proj">
+    <div><h3>AI Reddit Monitor</h3><p>Analyses what people post on Reddit, using an automated workflow.</p><p class="meta">LangChain, n8n</p></div>
+    <svg viewBox="0 0 460 220" role="img" aria-label="A stream of posts passing through a lens that picks some out">
+      <g class="s-pink"><rect x="10" y="22" width="190" height="34" rx="8"/><rect x="40" y="68" width="190" height="34" rx="8"/><rect x="0" y="114" width="190" height="34" rx="8"/><rect x="30" y="160" width="190" height="34" rx="8"/></g>
+      <path d="M314 150l64 58" class="l-ink" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="250" cy="96" r="82" class="s-bg"/>
+      <clipPath id="lens"><circle cx="250" cy="96" r="76"/></clipPath>
+      <g clip-path="url(#lens)"><rect x="150" y="58" width="220" height="54" rx="10" class="s-red"/><path d="M196 76h96v7h-96zM196 90h66v7h-66z" fill="#fff"/><rect x="150" y="124" width="220" height="54" rx="10" class="s-pink"/><rect x="150" y="-8" width="220" height="54" rx="10" class="s-pink"/></g>
+      <circle cx="250" cy="96" r="78" fill="none" class="l-ink" stroke-width="10"/>
+    </svg>
+  </article>
+</div></section>
+
+<section class="wrap" id="writing">
+  <div class="head"><h2>From the blog</h2><a href="{{ '/blog/' | relative_url }}">All posts</a></div>
+  {% if site.posts.size == 0 %}<p>Nothing published yet.</p>{% else %}{% include posts.html limit=3 %}{% endif %}
+</section>
+
+<section id="experience" class="tint"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="jobs">{% for j in site.data.experience %}<li><span class="when">{{ j.when }}</span><div><h3>{{ j.company }}</h3>{% if j.role %}<p class="role">{{ j.role }}</p>{% endif %}<p>{{ j.text }}</p></div></li>{% endfor %}</ol>
+</div></section>
+
+<section id="stack" class="wrap">
+  <h2>What I work with</h2>
+  <dl class="stack">{% for g in site.data.stack %}<div><dt>{{ g.name }}</dt><dd>{{ g.items | join: ", " }}</dd></div>{% endfor %}<div><dt>Certificates</dt><dd>{{ site.data.courses | join: ", " }}</dd></div></dl>
+</section>
