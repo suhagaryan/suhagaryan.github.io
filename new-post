@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Usage: ./new-post "My title"        creates a post
+#        ./new-post -d "My title"     creates a private draft on this computer
+set -euo pipefail
+cd "$(dirname "$0")"
+draft=0; [ "${1:-}" = "-d" ] && { draft=1; shift; }
+title="${1:-}"; [ -n "$title" ] || { echo 'Usage: ./new-post [-d] "My title"'; exit 1; }
+slug=$(printf '%s' "$title" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+[ -n "$slug" ] || slug="post-$(date +%H%M%S)"
+mkdir -p _posts _drafts
+if [ $draft = 1 ]; then f="_drafts/$slug.md"; else f="_posts/$(date +%F)-$slug.md"; fi
+[ -e "$f" ] && { echo "Already exists: $f"; exit 1; }
+safe=$(printf '%s' "$title" | sed 's/\\/\\\\/g; s/"/\\"/g')
+printf -- '---\ntitle: "%s"\ntags: []\n---\n\nWrite here.\n' "$safe" > "$f"
+echo "Created $PWD/$f"

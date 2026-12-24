@@ -1,0 +1,7 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+vendor/
+# Drafts stay on this computer: a public repo would show them to everyone.
+_drafts/

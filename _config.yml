@@ -1,0 +1,16 @@
+# Change these two lines to name your blog.
+title: My blog
+description: ""
+
+# Custom domain or not, GitHub Pages fills in the site address itself.
+permalink: /:title/
+future: true
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, new-post, Gemfile, Gemfile.lock, vendor]
