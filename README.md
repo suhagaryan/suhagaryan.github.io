@@ -16,6 +16,6 @@ It is live a minute or two later. You can also add a file to `_posts/` on github
 
 **Name, description, links:** the first lines of `_config.yml`.
 
-**Experience, stack, courses:** the files in `_data/`.
+**Experience, stack:** the files in `_data/`.
 
 **Home page text and projects:** `index.html`. The agent demo is `_includes/demo.html`.

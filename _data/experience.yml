@@ -1,4 +1,4 @@
-# Newest first. Add a "role" line to the first entry to show your job title.
+# Newest first. The "role" line is optional.
 - company: AxVeil LLP
   when: Now
   text: Automation and AI tooling for the red team.
