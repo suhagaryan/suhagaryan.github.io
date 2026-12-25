@@ -1,8 +1,8 @@
-- name: AI and agents
-  items: [RAG, AI agents, LangChain, Agno, Claude API, Ollama]
-- name: Automation
-  items: [n8n, Python, FastAPI, Docker]
-- name: Data
-  items: [SQL, Pandas, NumPy, Data mining]
-- name: Platforms
-  items: [Linux, AWS, JavaScript]
+- name: Web and API testing
+  items: [Burp Suite, Postman, OWASP ZAP, Swagger UI]
+- name: Network analysis
+  items: [Wireshark, Nmap, tcpdump]
+- name: Programming
+  items: [Python, Java, JavaScript, Bash, SQL]
+- name: Lab setup
+  items: [Kali Linux, Docker, VMware Fusion, Git]

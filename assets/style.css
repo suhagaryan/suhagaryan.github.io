@@ -72,3 +72,9 @@ article{max-width:44rem;margin:auto}article>h1{font-size:clamp(36px,5.4vw,64px);
 @media(max-width:760px){.rows li,.posts a,.split{grid-template-columns:minmax(0,1fr)}.posts li{display:block}.big p{grid-column:auto}.rows .meta{text-align:left}.links{gap:20px}.hero h1{font-size:min(33vw,34svh);line-height:.9;margin-block:auto}.hero h1 span+span{margin-left:-.05em}.under{flex-direction:column;align-items:flex-start;gap:14px}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}*{transition:none!important}}
+#stack .rows p{grid-column:2/-1}
+.direct-contact{display:flex;flex-wrap:wrap;gap:1.15rem clamp(3rem,9vw,10rem);margin-top:clamp(2rem,4vw,3.5rem);font-style:normal}
+.direct-contact a{display:grid;gap:.22rem;font-size:clamp(1.18rem,2.15vw,2rem);font-weight:500;line-height:1.4;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration:none}
+.direct-contact span{color:var(--soft);font-size:1rem;font-weight:400;letter-spacing:0}
+.direct-contact a:hover,.direct-contact a:focus-visible{color:var(--hot)}
+@media(max-width:760px){#stack .rows p{grid-column:auto}}
